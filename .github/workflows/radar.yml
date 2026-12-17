@@ -1,0 +1,135 @@
+name: AgentCore Radar
+
+on:
+  schedule:
+    - cron: "30 0 * * *"  # Daily at 06:00 IST (00:30 UTC)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (no email)"
+        required: false
+        default: "false"
+        type: boolean
+      lookback_days:
+        description: "Override lookback days"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: radar-run
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'none' }}
+  BEDROCK_MODEL_ID: ${{ vars.BEDROCK_MODEL_ID || '' }}
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  DASHBOARD_URL: ${{ vars.DASHBOARD_URL || '' }}
+  MAX_LLM_ITEMS_PER_RUN: ${{ vars.MAX_LLM_ITEMS_PER_RUN || '80' }}
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Configure AWS credentials (Bedrock OIDC)
+        if: env.LLM_PROVIDER == 'bedrock'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Run Radar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          GOOGLE_ALERTS_FEEDS: ${{ secrets.GOOGLE_ALERTS_FEEDS }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "${{ inputs.lookback_days }}" ]; then
+            ARGS="$ARGS --lookback-days ${{ inputs.lookback_days }}"
+          fi
+          python -m radar.main $ARGS
+
+      - name: Commit data changes
+        run: |
+          git config user.name "AgentCore Radar Bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No data changes to commit"
+          else
+            git commit -m "radar: update data $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+
+  notify-failure:
+    runs-on: ubuntu-latest
+    needs: radar
+    if: failure()
+    steps:
+      - name: Send failure email
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          python3 -c "
+          import smtplib, ssl, os
+          from email.mime.text import MIMEText
+          from email.mime.multipart import MIMEMultipart
+
+          user = os.environ['GMAIL_USER']
+          pw = os.environ['GMAIL_APP_PASSWORD']
+          to = os.environ['EMAIL_TO']
+          run_url = '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+
+          msg = MIMEMultipart('alternative')
+          msg['Subject'] = 'AgentCore Radar: Run Failed'
+          msg['From'] = f'AgentCore Radar <{user}>'
+          msg['To'] = to
+
+          html = f'<html><body style=\"font-family:sans-serif;padding:20px;\"><h2 style=\"color:#dc3545;\">Radar run failed</h2><p><a href=\"{run_url}\">View Actions log</a></p></body></html>'
+          msg.attach(MIMEText(html, 'html'))
+
+          ctx = ssl.create_default_context()
+          with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ctx) as s:
+              s.login(user, pw)
+              s.sendmail(user, to.split(','), msg.as_string())
+          print('Failure notification sent')
+          "

@@ -1,0 +1,266 @@
+email:
+  mode: both  # daily|weekly|both
+  weekly_day: monday
+
+sources:
+  # === Official AWS ===
+  aws_whats_new:
+    enabled: true
+    type: rss
+    url: "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+    keywords_filter: true
+    max_items: 50
+    description: "AWS What's New announcements"
+
+  aws_ml_blog:
+    enabled: true
+    type: rss
+    url: "https://aws.amazon.com/blogs/machine-learning/feed/"
+    keywords_filter: true
+    max_items: 30
+    description: "AWS Machine Learning Blog"
+
+  aws_news_blog:
+    enabled: true
+    type: rss
+    url: "https://aws.amazon.com/blogs/aws/feed/"
+    keywords_filter: true
+    max_items: 30
+    description: "AWS News Blog"
+
+  aws_opensource_blog:
+    enabled: true
+    type: rss
+    url: "https://aws.amazon.com/blogs/opensource/feed/"
+    keywords_filter: true
+    max_items: 20
+    description: "AWS Open Source Blog"
+
+  aws_architecture_blog:
+    enabled: true
+    type: rss
+    url: "https://aws.amazon.com/blogs/architecture/feed/"
+    keywords_filter: true
+    max_items: 20
+    description: "AWS Architecture Blog"
+
+  aws_security_blog:
+    enabled: true
+    type: rss
+    url: "https://aws.amazon.com/blogs/security/feed/"
+    keywords_filter: true
+    max_items: 20
+    description: "AWS Security Blog"
+
+  aws_networking_blog:
+    enabled: true
+    type: rss
+    url: "https://aws.amazon.com/blogs/networking-and-content-delivery/feed/"
+    keywords_filter: true
+    max_items: 15
+    description: "AWS Networking Blog"
+
+  # re:Post (HTML scrape, fail soft)
+  repost_agentcore:
+    enabled: true
+    type: repost
+    url: "https://repost.aws/tags/TAaysfWwGaS3SNb1O0i1GkOg/amazon-bedrock-agentcore"
+    max_items: 20
+    description: "AWS re:Post AgentCore questions"
+
+  # AgentCore docs release notes (HTML scrape)
+  agentcore_release_notes:
+    enabled: true
+    type: docs_scrape
+    url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+    max_items: 20
+    description: "AgentCore Developer Guide release notes"
+
+  # === GitHub Repos ===
+  github_repos:
+    enabled: true
+    type: github
+    repos:
+      - owner: aws
+        name: agentcore-cli
+        track: [releases, issues]
+      - owner: strands-agents
+        name: sdk-python
+        track: [releases, issues]
+      - owner: strands-agents
+        name: tools
+        track: [releases, issues]
+      - owner: strands-agents
+        name: samples
+        track: [releases]
+      - owner: strands-agents
+        name: evals
+        track: [releases, issues]
+      - owner: aws
+        name: bedrock-agentcore-starter-toolkit
+        track: [releases]
+        note: "DEPRECATED - track for migration notices"
+      - owner: awslabs
+        name: agentcore-samples
+        track: [releases]
+    search_queries:
+      - "agentcore"
+      - "bedrock-agentcore"
+      - "strands agents"
+    max_issues_per_repo: 10
+    max_search_results: 20
+    description: "GitHub repos, releases, issues, and search"
+
+  # === Package Registries ===
+  pypi:
+    enabled: true
+    type: pypi
+    packages:
+      - bedrock-agentcore
+      - strands-agents
+      - strands-agents-tools
+      - bedrock-agentcore-starter-toolkit
+    description: "PyPI package versions"
+
+  npm:
+    enabled: true
+    type: npm
+    packages:
+      - "@aws/agentcore"
+    description: "npm package versions"
+
+  # === Video ===
+  youtube_api:
+    enabled: true
+    type: youtube_api
+    queries:
+      - "Bedrock AgentCore"
+      - "AgentCore AWS"
+      - "Strands Agents AWS"
+    max_results_per_query: 10
+    description: "YouTube Data API v3 search (needs YOUTUBE_API_KEY)"
+
+  youtube_channels:
+    enabled: true
+    type: youtube_rss
+    channels:
+      - id: UCdoadna9HFHsxXWhafhNvKw
+        name: "AWS Events"
+      - id: UCd6MoB9NC6uYN2grvUNT-Zg
+        name: "Amazon Web Services"
+      # AWS Developers channel ID resolved at runtime from handle
+      - handle: "@awsdevelopers"
+        name: "AWS Developers"
+    keywords_filter: true
+    max_items_per_channel: 15
+    description: "YouTube channel RSS feeds (no API key needed)"
+
+  # === Community ===
+  hackernews:
+    enabled: true
+    type: hackernews
+    queries:
+      - "agentcore"
+      - "Strands Agents"
+      - "Bedrock AgentCore"
+    max_items: 30
+    description: "Hacker News via Algolia API"
+
+  reddit:
+    enabled: true
+    type: reddit
+    subreddits:
+      - aws
+      - LocalLLaMA
+      - AI_Agents
+      - LangChain
+      - MachineLearning
+    query: "agentcore OR \"strands agents\" OR \"bedrock agentcore\""
+    max_items: 20
+    description: "Reddit (OAuth if creds available, else fail soft)"
+
+  devto:
+    enabled: true
+    type: devto
+    tags:
+      - agentcore
+      - aws-bedrock
+      - ai-agents
+    search_queries:
+      - "agentcore"
+      - "strands agents"
+    max_items: 20
+    description: "dev.to articles"
+
+  medium:
+    enabled: true
+    type: rss
+    urls:
+      - "https://medium.com/feed/tag/aws-bedrock"
+      - "https://medium.com/feed/tag/ai-agents"
+      - "https://medium.com/feed/tag/agentcore"
+    keywords_filter: true
+    max_items: 20
+    description: "Medium tag RSS feeds"
+
+  stackoverflow:
+    enabled: true
+    type: stackoverflow
+    tags:
+      - amazon-bedrock
+      - aws-agentcore
+    queries:
+      - "agentcore"
+      - "strands agents"
+    max_items: 15
+    description: "Stack Overflow questions"
+
+  # === Google Alerts RSS ===
+  google_alerts:
+    enabled: true
+    type: google_alerts
+    feeds: []  # Add your Google Alerts RSS URLs here, or set GOOGLE_ALERTS_FEEDS secret
+    description: "Google Alerts RSS feeds (user-configured)"
+
+  # === Alternatives Watch ===
+  alternatives_github:
+    enabled: true
+    type: github
+    category_override: alternatives
+    repos:
+      - owner: crewAIInc
+        name: crewAI
+        track: [releases]
+      - owner: openai
+        name: openai-agents-python
+        track: [releases]
+      - owner: google
+        name: adk-python
+        track: [releases]
+      - owner: langchain-ai
+        name: langgraph
+        track: [releases]
+    max_issues_per_repo: 0
+    description: "Competitor GitHub releases"
+
+  alternatives_pypi:
+    enabled: true
+    type: pypi
+    category_override: alternatives
+    packages:
+      - crewai
+      - openai-agents
+      - google-adk
+      - langgraph
+    description: "Competitor PyPI versions"
+
+  alternatives_feeds:
+    enabled: true
+    type: rss
+    category_override: alternatives
+    urls:
+      - "https://devblogs.microsoft.com/foundry/category/whats-new/feed/"
+      - "https://docs.cloud.google.com/feeds/vertex-ai-release-notes.xml"
+    keywords_filter: false
+    max_items: 15
+    description: "Azure AI Foundry + Vertex AI release notes"

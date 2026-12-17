@@ -1,0 +1,130 @@
+primary:
+  - agentcore
+  - agent core
+  - bedrock agentcore
+  - bedrock agent core
+  - strands agents
+  - strands-agents
+  - strands agent
+
+secondary:
+  - bedrock agents
+  - bedrock agent
+  - amazon bedrock agent
+  - agentcore cli
+  - agentcore runtime
+  - agentcore gateway
+  - agentcore memory
+  - agentcore identity
+  - agentcore harness
+  - agentcore evaluations
+  - agentcore policy
+  - agent registry
+  - code interpreter bedrock
+  - browser tool bedrock
+  - mcp bedrock
+  - a2a protocol aws
+
+category_hints:
+  new_capabilities:
+    - launch
+    - announce
+    - generally available
+    - "GA"
+    - preview
+    - new feature
+    - new capability
+    - now supports
+    - introducing
+  connectors_integrations:
+    - connector
+    - integration
+    - gateway target
+    - mcp server
+    - identity provider
+    - idp
+    - tool integration
+  multi_agent:
+    - multi-agent
+    - multi agent
+    - orchestration
+    - a2a
+    - agent-to-agent
+    - supervisor
+    - swarm
+    - delegation
+  ops_observability:
+    - observability
+    - monitoring
+    - logging
+    - tracing
+    - cloudwatch
+    - deployment
+    - deploy
+    - runtime
+    - harness
+    - scaling
+    - cost
+    - pricing
+    - quota
+  evaluation_testing:
+    - evaluation
+    - eval
+    - testing
+    - benchmark
+    - quality
+    - accuracy
+    - metrics
+  security_identity:
+    - security
+    - identity
+    - authentication
+    - authorization
+    - policy
+    - iam
+    - oauth
+    - oidc
+    - compliance
+    - governance
+    - guardrails
+  builds_showcases:
+    - built with
+    - case study
+    - demo
+    - tutorial
+    - workshop
+    - sample
+    - example
+    - how to
+    - getting started
+  experiences_drawbacks:
+    - issue
+    - bug
+    - problem
+    - limitation
+    - workaround
+    - pain point
+    - complaint
+    - gotcha
+    - breaking change
+    - deprecat
+  lab_impact:
+    - breaking change
+    - deprecat
+    - migration
+    - removed
+    - renamed
+    - replaced
+    - upgrade required
+    - incompatible
+
+noise_words:
+  - job posting
+  - hiring
+  - career
+  - salary
+  - interview questions
+  - certification exam
+  - coupon
+  - discount
+  - buy account

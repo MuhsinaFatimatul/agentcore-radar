@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentCore Radar</title>
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <span class="logo">AgentCore Radar</span>
+  <div class="header-actions">
+    <button id="btn-focus" title="Choose your learning focus">My Focus</button>
+    <button id="btn-theme" title="Toggle dark mode">Dark</button>
+    <button id="btn-settings" title="Settings">Settings</button>
+  </div>
+</div>
+</header>
+
+<div class="app">
+  <!-- Hero -->
+  <div class="hero" id="hero">
+    <div class="greeting" id="greeting"></div>
+    <div class="encouraging" id="encouraging"></div>
+    <div class="progress-ring-wrap">
+      <svg class="progress-ring" width="100" height="100">
+        <circle stroke="var(--border)" stroke-width="8" fill="transparent" r="42" cx="50" cy="50"/>
+        <circle id="progress-circle" stroke="var(--accent)" stroke-width="8" fill="transparent" r="42" cx="50" cy="50"
+                stroke-dasharray="263.9" stroke-dashoffset="263.9" stroke-linecap="round"/>
+      </svg>
+      <div class="progress-center" id="progress-pct">0%</div>
+    </div>
+    <div class="stats-row" id="stats-row"></div>
+    <div id="level-badge"></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="feed">Feed</div>
+    <div class="tab" data-tab="curriculum">Core Mastery</div>
+    <div class="tab" data-tab="pack">Workshop Pack</div>
+    <div class="tab" data-tab="workshops">Workshop Log</div>
+    <div class="tab" data-tab="settings">Settings</div>
+  </div>
+
+  <!-- Feed Tab -->
+  <div class="tab-content active" id="tab-feed">
+    <div class="search-bar">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="Search items... (press / to focus)" aria-label="Search">
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="new-count" style="margin-bottom:12px;font-size:0.8rem;color:var(--text-muted);"></div>
+    <div id="feed-sections"></div>
+  </div>
+
+  <!-- Curriculum Tab -->
+  <div class="tab-content" id="tab-curriculum">
+    <div id="curriculum-sections"></div>
+  </div>
+
+  <!-- Workshop Pack Tab -->
+  <div class="tab-content" id="tab-pack">
+    <div class="pack-header">
+      <h2>My Next Workshop Pack</h2>
+      <button class="btn btn-secondary" id="btn-copy-pack">Copy as Markdown</button>
+    </div>
+    <div id="pack-items"></div>
+  </div>
+
+  <!-- Workshop Log Tab -->
+  <div class="tab-content" id="tab-workshops">
+    <div class="workshop-log">
+      <h2 style="margin-bottom:12px;">Workshop Log</h2>
+      <div class="workshop-stats" id="workshop-stats"></div>
+      <div class="workshop-form" id="workshop-form">
+        <input type="date" id="ws-date" aria-label="Workshop date">
+        <input type="text" id="ws-city" placeholder="City/Country" aria-label="City">
+        <input type="text" id="ws-partner" placeholder="Partner" aria-label="Partner">
+        <input type="number" id="ws-attendees" placeholder="Attendees" min="1" aria-label="Attendees">
+        <button class="btn btn-primary" id="btn-add-ws">Add</button>
+      </div>
+      <div id="workshop-list" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- Settings Tab -->
+  <div class="tab-content" id="tab-settings">
+    <div class="settings-panel">
+      <h3>Preferences</h3>
+      <div class="settings-row"><label>Weekly goal</label><input type="number" id="set-goal" min="1" max="200" value="15"></div>
+      <div class="settings-row"><label>Show unfocused</label><input type="checkbox" id="set-show-unfocused" checked></div>
+    </div>
+    <div class="settings-panel">
+      <h3>Progress</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="btn-export">Export Progress JSON</button>
+        <button class="btn btn-secondary" id="btn-import">Import Progress JSON</button>
+        <button class="btn btn-secondary" id="btn-copy-focus-yaml">Copy Focus as YAML</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" style="display:none;">
+    </div>
+    <div class="settings-panel">
+      <h3>Gist Sync (optional)</h3>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">
+        Paste a fine-grained GitHub token with <code>gist</code> scope to sync progress to a private Gist.
+        The token is stored only in your browser's localStorage. This is entirely optional.
+      </p>
+      <div class="settings-row">
+        <input type="password" id="gist-token" placeholder="ghp_..." style="flex:1;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);">
+        <button class="btn btn-primary" id="btn-gist-sync">Sync Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Focus Modal -->
+<div class="modal-overlay" id="focus-modal">
+<div class="modal">
+  <h2>Choose Your Learning Focus</h2>
+  <p>Pick the topics you want to focus on. Everything else stays visible but greyed out — never hidden.</p>
+  <div class="preset-row">
+    <button class="preset-btn" data-preset="everything">Everything</button>
+    <button class="preset-btn" data-preset="lab">Lab Essentials</button>
+    <button class="preset-btn" data-preset="new">What's New Only</button>
+    <button class="preset-btn" data-preset="qa">Partner Q&A Prep</button>
+  </div>
+  <div class="focus-grid" id="focus-grid"></div>
+  <div class="modal-actions">
+    <button class="btn btn-secondary" id="focus-cancel">Cancel</button>
+    <button class="btn btn-primary" id="focus-save">Save Focus</button>
+  </div>
+</div>
+</div>
+
+<!-- Celebration -->
+<div class="celebration" id="celebration"></div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+description: "Core Mastery curriculum for AgentCore workshop readiness"
+
+groups:
+  runtime:
+    title: "AgentCore Runtime"
+    items:
+      - title: "What is AgentCore Runtime and how it works"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime.html"
+      - title: "Creating and deploying a harness"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html"
+      - title: "Runtime networking modes (PUBLIC vs VPC)"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-networking.html"
+      - title: "Runtime scaling and session management"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-scaling.html"
+      - title: "Runtime environment variables and secrets"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-env.html"
+      - title: "ARM64 vs x86_64 architecture choice"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime.html"
+      - title: "Runtime quotas and limits"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/quotas.html"
+      - title: "Authentication token caching (30-min window)"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+
+  memory:
+    title: "AgentCore Memory"
+    items:
+      - title: "Memory types and when to use each"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"
+      - title: "Creating and configuring memory resources"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-create.html"
+      - title: "Session memory vs long-term memory"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"
+      - title: "Memory with Strands Agents integration"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-strands.html"
+      - title: "Managed Knowledge Base for RAG"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/knowledge-base.html"
+
+  gateway:
+    title: "AgentCore Gateway"
+    items:
+      - title: "Gateway architecture and concepts"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+      - title: "Gateway targets and connector types"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-targets.html"
+      - title: "MCP servers on Gateway"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp.html"
+      - title: "Web Search connector"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-web-search.html"
+      - title: "Gateway guardrails and safety"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-guardrails.html"
+      - title: "Tool discovery and Search API"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-search.html"
+
+  identity:
+    title: "AgentCore Identity"
+    items:
+      - title: "Identity concepts and agent authentication"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html"
+      - title: "Supported identity providers (OAuth, OIDC)"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-idp.html"
+      - title: "Agent-to-service authentication"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-auth.html"
+      - title: "Resource-based policies"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/resource-based-policies.html"
+      - title: "NHI (Non-Human Identity) profiles"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html"
+
+  code_interpreter:
+    title: "Code Interpreter"
+    items:
+      - title: "Code Interpreter overview and setup"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter.html"
+      - title: "Security model and sandboxing"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-security.html"
+      - title: "Supported languages and libraries"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter.html"
+
+  browser:
+    title: "Browser Tool"
+    items:
+      - title: "Browser tool overview"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser.html"
+      - title: "Browser tool with Strands Agents"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-strands.html"
+
+  observability:
+    title: "Observability"
+    items:
+      - title: "Logging and monitoring with CloudWatch"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html"
+      - title: "Tracing agent invocations"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-tracing.html"
+      - title: "Metrics and dashboards"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-metrics.html"
+      - title: "Agent Tokenomics Framework (cost governance)"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html"
+
+  evaluations:
+    title: "Evaluations"
+    items:
+      - title: "Evaluation framework overview"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+      - title: "Creating and running evaluations"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-create.html"
+      - title: "Strands Evals SDK"
+        url: "https://github.com/strands-agents/evals"
+      - title: "ActorSimulator for simulated users"
+        url: "https://github.com/strands-agents/evals"
+      - title: "Incremental state management for evals"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+
+  policy:
+    title: "Policy & Governance"
+    items:
+      - title: "Agent policy overview"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"
+      - title: "IAM policies for AgentCore"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/iam.html"
+      - title: "Compliance (ISO, CSA STAR, HIPAA)"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/compliance.html"
+      - title: "GovCloud support"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+
+  agent_registry:
+    title: "Agent Registry"
+    items:
+      - title: "Agent Registry overview"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agent-registry.html"
+      - title: "Registering and discovering agents"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agent-registry.html"
+      - title: "Agent card and A2A protocol"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/a2a.html"
+
+  strands_agents:
+    title: "Strands Agents SDK"
+    items:
+      - title: "Strands Agents quickstart"
+        url: "https://github.com/strands-agents/sdk-python"
+      - title: "Agent class and model-driven approach"
+        url: "https://github.com/strands-agents/sdk-python"
+      - title: "Built-in tools and tool creation"
+        url: "https://github.com/strands-agents/tools"
+      - title: "MCP tool integration"
+        url: "https://github.com/strands-agents/sdk-python"
+      - title: "Multi-agent patterns with Strands"
+        url: "https://github.com/strands-agents/samples"
+      - title: "Strands on Lambda"
+        url: "https://github.com/strands-agents/samples"
+      - title: "Migration from strands-agents-tools to vended SDK tools"
+        url: "https://github.com/strands-agents/tools"
+
+  agentcore_cli:
+    title: "AgentCore CLI"
+    items:
+      - title: "Installing the CLI (npm install -g @aws/agentcore)"
+        url: "https://github.com/aws/agentcore-cli"
+      - title: "agentcore create - project scaffolding"
+        url: "https://github.com/aws/agentcore-cli"
+      - title: "agentcore dev - local development"
+        url: "https://github.com/aws/agentcore-cli"
+      - title: "agentcore deploy - deploying to Runtime"
+        url: "https://github.com/aws/agentcore-cli"
+      - title: "agentcore invoke - testing deployed agents"
+        url: "https://github.com/aws/agentcore-cli"
+      - title: "agentcore migrate - migrating from starter toolkit"
+        url: "https://github.com/aws/agentcore-cli"
+      - title: "CLI 1.0 GA features and breaking changes"
+        url: "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-bedrock-agentcore-cli-version-1-0-available/"
+      - title: "Machine-readable output and resource pickers"
+        url: "https://github.com/aws/agentcore-cli"
+
+  multi_agent:
+    title: "Multi-Agent Patterns"
+    items:
+      - title: "Agent-to-Agent (A2A) protocol"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/a2a.html"
+      - title: "Supervisor-worker pattern"
+        url: "https://github.com/awslabs/agentcore-samples"
+      - title: "Agent delegation and task routing"
+        url: "https://github.com/awslabs/agentcore-samples"
+      - title: "Fan-out and aggregation patterns"
+        url: "https://github.com/awslabs/agentcore-samples"
+
+  ops:
+    title: "Ops & Deployment"
+    items:
+      - title: "CDK and CloudFormation for AgentCore"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/deployment.html"
+      - title: "CI/CD pipeline for agents"
+        url: "https://github.com/awslabs/agentcore-samples"
+      - title: "Cost optimization and quotas"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/quotas.html"
+      - title: "VPC networking and private endpoints"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-networking.html"
+      - title: "Payments and billing for agent services"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html"
+
+  security:
+    title: "Security Deep Dive"
+    items:
+      - title: "Security best practices for agents"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security.html"
+      - title: "Agent authorization patterns (attenu-guard)"
+        url: "https://github.com/awslabs/agentcore-samples"
+      - title: "Securing agent-to-API communication"
+        url: "https://aws.amazon.com/blogs/security/securely-exposing-amazon-bedrock-agentcore-runtime/"
+      - title: "Data residency and PII handling"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security.html"
+
+  alternatives:
+    title: "Alternatives Landscape"
+    items:
+      - title: "LangGraph Platform architecture"
+        url: "https://github.com/langchain-ai/langgraph"
+      - title: "CrewAI multi-agent framework"
+        url: "https://github.com/crewAIInc/crewAI"
+      - title: "OpenAI Agents SDK"
+        url: "https://github.com/openai/openai-agents-python"
+      - title: "Google ADK (Agent Development Kit)"
+        url: "https://github.com/google/adk-python"
+      - title: "Azure AI Foundry Agent Service"
+        url: "https://devblogs.microsoft.com/foundry/"
+      - title: "Gemini Enterprise Agent Platform (ex-Vertex AI)"
+        url: "https://cloud.google.com/products/agent-platform"
+      - title: "Comparison: managed agent hosting platforms"
+        url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime.html"

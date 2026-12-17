@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f4f4f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f7;padding:20px 0;">
+<tr><td align="center">
+<table width="640" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+
+{# Header #}
+<tr><td style="background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:32px 40px;color:#fff;">
+<h1 style="margin:0 0 4px;font-size:24px;font-weight:700;">AgentCore Radar</h1>
+<p style="margin:0 0 12px;font-size:14px;opacity:0.8;">{{ date }}</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.5;">
+{{ greeting }}! <strong>{{ total_new }}</strong> new items
+{% if lab_impact_count %} · <span style="color:#ff6b6b;">{{ lab_impact_count }} lab impact{{ 's' if lab_impact_count > 1 else '' }}</span>{% endif %}
+{% if video_count %} · {{ video_count }} video{{ 's' if video_count > 1 else '' }}{% endif %}
+</p>
+<p style="margin:0;font-size:13px;opacity:0.7;font-style:italic;">{{ encouraging_line }}</p>
+</td></tr>
+
+{# Lab Impact #}
+{% if lab_impact %}
+<tr><td style="padding:24px 40px 0;">
+<table width="100%" style="background:#fff5f5;border:2px solid #dc3545;border-radius:8px;padding:16px;">
+<tr><td>
+<h2 style="margin:0 0 12px;color:#dc3545;font-size:18px;">🚨 Lab Impact</h2>
+{% for item in lab_impact %}
+<div style="margin-bottom:12px;padding-bottom:12px;{% if not loop.last %}border-bottom:1px solid #ffe0e0;{% endif %}">
+<p style="margin:0 0 4px;font-size:15px;font-weight:600;"><a href="{{ item.url }}" style="color:#1a1a2e;text-decoration:none;" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></p>
+<p style="margin:0 0 4px;font-size:13px;color:#dc3545;font-weight:500;">{{ item.lab_impact_detail }}</p>
+{% if item.summary %}<p style="margin:0;font-size:13px;color:#555;">{{ item.summary }}</p>{% endif %}
+</div>
+{% endfor %}
+</td></tr></table>
+</td></tr>
+{% endif %}
+
+{# Top 5 #}
+{% if top5 %}
+<tr><td style="padding:24px 40px 0;">
+<h2 style="margin:0 0 16px;font-size:18px;color:#1a1a2e;">⭐ Top 5 Must-Knows</h2>
+{% for item in top5 %}
+<div style="margin-bottom:12px;padding:12px;background:#f8f9fa;border-radius:6px;border-left:3px solid #0f3460;">
+<p style="margin:0 0 4px;font-size:14px;font-weight:600;"><a href="{{ item.url }}" style="color:#0f3460;text-decoration:none;" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></p>
+<p style="margin:0 0 4px;font-size:12px;color:#888;">{{ item.source }} · {{ item.published_at.strftime('%b %d') if item.published_at else 'recent' }}</p>
+{% if item.summary %}<p style="margin:0 0 4px;font-size:13px;color:#333;">{{ item.summary }}</p>{% endif %}
+{% if item.why_it_matters %}<p style="margin:0;font-size:12px;color:#555;font-style:italic;">💡 {{ item.why_it_matters }}</p>{% endif %}
+</div>
+{% endfor %}
+</td></tr>
+{% endif %}
+
+{# Categories #}
+{% for cat_name, cat_items in by_category.items() %}
+<tr><td style="padding:24px 40px 0;">
+<h2 style="margin:0 0 12px;font-size:16px;color:#1a1a2e;border-bottom:2px solid #e9ecef;padding-bottom:8px;">{{ cat_name }}</h2>
+{% for item in cat_items[:max_per_category] %}
+<div style="margin-bottom:10px;">
+<p style="margin:0 0 2px;font-size:14px;">
+<a href="{{ item.url }}" style="color:#0f3460;text-decoration:none;font-weight:500;" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+<span style="display:inline-block;padding:1px 6px;font-size:10px;border-radius:3px;background:#e9ecef;color:#555;margin-left:4px;">{{ item.workshop_use.value if item.workshop_use else 'FYI' }}</span>
+</p>
+<p style="margin:0 0 2px;font-size:12px;color:#888;">{{ item.source }} · {{ item.published_at.strftime('%b %d') if item.published_at else 'recent' }}{% for _ in range(item.importance) %} ●{% endfor %}</p>
+{% if item.summary %}<p style="margin:0;font-size:12px;color:#555;">{{ item.summary[:200] }}</p>{% endif %}
+</div>
+{% endfor %}
+{% if cat_items|length > max_per_category %}
+<p style="margin:8px 0 0;font-size:12px;color:#888;">+{{ cat_items|length - max_per_category }} more on your dashboard →</p>
+{% endif %}
+</td></tr>
+{% endfor %}
+
+{# Alternatives #}
+{% if alternatives %}
+<tr><td style="padding:24px 40px 0;">
+<h2 style="margin:0 0 12px;font-size:16px;color:#1a1a2e;border-bottom:2px solid #e9ecef;padding-bottom:8px;">🔄 Alternatives Watch</h2>
+{% for item in alternatives[:6] %}
+<div style="margin-bottom:8px;">
+<p style="margin:0;font-size:13px;">
+<a href="{{ item.url }}" style="color:#666;text-decoration:none;" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+<span style="font-size:11px;color:#999;"> · {{ item.source }}</span>
+</p>
+</div>
+{% endfor %}
+</td></tr>
+{% endif %}
+
+{# Videos #}
+{% if videos %}
+<tr><td style="padding:24px 40px 0;">
+<h2 style="margin:0 0 12px;font-size:16px;color:#1a1a2e;border-bottom:2px solid #e9ecef;padding-bottom:8px;">🎬 Videos</h2>
+{% for item in videos %}
+{% set vid_id = item.url.split('v=')[1].split('&')[0] if 'v=' in item.url else '' %}
+<div style="margin-bottom:12px;display:flex;align-items:flex-start;">
+{% if vid_id %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/{{ vid_id }}/mqdefault.jpg" width="120" height="68" style="border-radius:4px;margin-right:12px;" alt=""></a>{% endif %}
+<div>
+<p style="margin:0 0 2px;font-size:13px;font-weight:500;"><a href="{{ item.url }}" style="color:#0f3460;text-decoration:none;" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></p>
+<p style="margin:0;font-size:11px;color:#888;">{{ item.author or item.source }} · {{ item.published_at.strftime('%b %d') if item.published_at else 'recent' }}</p>
+</div>
+</div>
+{% endfor %}
+</td></tr>
+{% endif %}
+
+{# Footer #}
+<tr><td style="padding:32px 40px;text-align:center;">
+{% if dashboard_url %}
+<a href="{{ dashboard_url }}" style="display:inline-block;padding:14px 32px;background:#0f3460;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;" target="_blank" rel="noopener noreferrer">Open Your Dashboard →</a>
+{% endif %}
+<p style="margin:16px 0 0;font-size:12px;color:#999;">AgentCore Radar · Your workshop intelligence feed</p>
+</td></tr>
+
+</table>
+</td></tr></table>
+</body></html>

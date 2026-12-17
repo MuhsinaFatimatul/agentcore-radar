@@ -1,0 +1,54 @@
+AGENTCORE RADAR — {{ date }}
+{{ '=' * 50 }}
+
+{{ greeting }}! {{ total_new }} new items{% if lab_impact_count %} · {{ lab_impact_count }} lab impact alerts{% endif %}{% if video_count %} · {{ video_count }} videos{% endif %}
+
+{{ encouraging_line }}
+
+{% if lab_impact %}
+🚨 LAB IMPACT
+{{ '-' * 30 }}
+{% for item in lab_impact %}
+* {{ item.title }}
+  {{ item.lab_impact_detail }}
+  {{ item.url }}
+{% endfor %}
+{% endif %}
+
+{% if top5 %}
+⭐ TOP 5 MUST-KNOWS
+{{ '-' * 30 }}
+{% for item in top5 %}
+{{ loop.index }}. {{ item.title }}
+   {{ item.source }} · {{ item.published_at.strftime('%b %d') if item.published_at else 'recent' }}
+   {{ item.summary or '' }}
+   {{ item.url }}
+{% endfor %}
+{% endif %}
+
+{% for cat_name, cat_items in by_category.items() %}
+{{ cat_name | upper }}
+{{ '-' * 30 }}
+{% for item in cat_items[:max_per_category] %}
+* {{ item.title }}
+  {{ item.source }} · {{ item.published_at.strftime('%b %d') if item.published_at else 'recent' }}
+  {{ item.url }}
+{% endfor %}
+{% if cat_items|length > max_per_category %}
+  +{{ cat_items|length - max_per_category }} more on your dashboard
+{% endif %}
+
+{% endfor %}
+
+{% if alternatives %}
+ALTERNATIVES WATCH
+{{ '-' * 30 }}
+{% for item in alternatives[:6] %}
+* {{ item.title }} · {{ item.source }}
+  {{ item.url }}
+{% endfor %}
+{% endif %}
+
+{% if dashboard_url %}
+📊 Dashboard: {{ dashboard_url }}
+{% endif %}
